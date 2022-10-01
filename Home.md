@@ -20,6 +20,8 @@ It will measures the quality of testcase
 ### Functional Coverage
 Functional coverage defines how much of the design specification has been exercised in verification or Functional coverage measures the progress of all tests in fulfilling the verification plan requirements. It measures the quality of DV.  
 
+Difference between Functional Coverage and Code Coverage    
+
 |S.No.| Functional Coverage |Code Coverage|
 |:---------|:-------------------|:---------|
 |1.|Checks how well the stimulus is covering various functionality |Checks how well code is tested by stimulus |
