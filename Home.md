@@ -5,9 +5,9 @@ Coverage is a generic term for measuring progress to complete design verificatio
 **Need for coverage**  
 To help us to understand whether all features of design is measured and to know whether every line in the code is executed or not.
 
-**Types of coverage**  
-1)	Code Coverage
-2)	Functional Coverage
+**Types of coverage**
+1)  Code Coverage  
+2)  Functional Coverage
 
 ### Code Coverage
 Code coverage deals with the implementation part that is, it checks whether your tests exercised the “implementation” of the design specification, but it won’t check the verification plan. 
