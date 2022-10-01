@@ -22,7 +22,7 @@ Functional coverage defines how much of the design specification has been exerci
 
 |S.No.| Functional Coverage |Code Coverage|
 |:---------|:-------------------|:---------|
-|1.|Checks how well code is tested by stimulus |Checks how well the stimulus is covering various functionality|
+|1.|Checks how well the stimulus is covering various functionality |Checks how well code is tested by stimulus |
 |2.|If any block of code is missing in the design, functional coverage can identify that mistake |If any block of code is missing in the design, code coverage cannot identify that mistake |  
 |3.|Depends on design specification |Depends on design code|
 
