@@ -2,7 +2,7 @@
 
 Coverage is a generic term for measuring progress to complete design verification.
 ### Need for coverage
-	To help us to understand whether all features of design is measured and to know whether every line in the code is executed or not.
+To help us to understand whether all features of design is measured and to know whether every line in the code is executed or not.
 
 Types of coverage
 1)	Code Coverage
