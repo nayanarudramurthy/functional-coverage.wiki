@@ -1,3 +1,24 @@
 # Coverage  
 
-Coverage is a generic term for measuring progress to complete design verification
+Coverage is a generic term for measuring progress to complete design verification.
+### Need for coverage
+	To help us to understand whether all features of design is measured and to know whether every line in the code is executed or not.
+
+Types of coverage
+1)	Code Coverage
+2)	Functional Coverage
+
+### Code Coverage
+Code coverage deals with the implementation part that is, it checks whether your tests exercised the “implementation” of the design specification, but it won’t check the verification plan. 
+It will measures the quality of testcase
+1.	Line Coverage: Checks how many lines have been executed.
+2.	Path Coverage: Checks in which path the code have been executed.
+3.	Toggle Coverage: Checks which single bit variable have/had the values 0 or 1.
+4.	FSM Coverage: Checks which state and transitions in a state machine have been visited.
+
+### Functional Coverage
+Functional coverage defines how much of the design specification has been exercised in verification.
+Functional coverage measures the progress of all tests in fulfilling the verification plan requirements.
+It measures the quality of DV.
+
+
