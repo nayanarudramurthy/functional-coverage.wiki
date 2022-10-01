@@ -2,10 +2,10 @@
 
 Coverage is a generic term for measuring progress to complete design verification. Coverage report are read in percentage.
 
-Need for coverage 
+**Need for coverage**  
 To help us to understand whether all features of design is measured and to know whether every line in the code is executed or not.
 
-Types of coverage
+**Types of coverage**  
 1)	Code Coverage
 2)	Functional Coverage
 
@@ -19,12 +19,15 @@ It will measures the quality of testcase
 
 ### Functional Coverage
 Functional coverage defines how much of the design specification has been exercised in verification or Functional coverage measures the progress of all tests in fulfilling the verification plan requirements. It measures the quality of DV.  
-If any block of code is missing from the design, code coverage cannot catch this mistake but functional coverage can. So functional coverage is dependent on design specification but not on design code. 
 
-Limitations  
-If there are 15 features in the design and if we mentioned only 10 features of them, it will conclude that all the featured are covered.  
+|S.No.| Functional Coverage |Code Coverage|
+|:---------|:-------------------|:---------|
+|1.|If any block of code is missing in the design, functional coverage can identify that mistake |If any block of code is missing in the design, code coverage cannot identify that mistake |
 
-Need  
+**Limitations**  
+If there are 15 features in the design and if we mentioned only 10 features of them, it will conclude that all the featured are covered. So make sure to include all design features is included in functional coverage block.  
+
+**Need**  
 Functional coverage is needed to track whether all the DUT features have been verified and measures the quality of verification. Functional coverage help us to target the DUT features that are unverified.  
 
 
