@@ -15,7 +15,7 @@ Example-
        rand bit [[2:0] abc;  
 
       covergroup cg;  
-          c1:coverpoint abc;  
+          ....
       endgroup  
     endclass  
 
@@ -29,7 +29,14 @@ Here variable abc is mentioned as coverpoint and c1 is the name given to coverpo
     Two ways to trigger coverage collection:-   
    1.  It can be done directly with the `sample `function.   
    2.  Mention the `event `at which the covergroup should be sampled.   
-Use sample if you want to explicitly trigger coverage from procedural code. The coverage event can use a @ to block on signals or events.
+Use sample if you want to explicitly trigger coverage from procedural code. The coverage event can use a @ to block on signals or events.   
+
+
+**Conditional Coverage**   
+* Use `iff` keyword to add condition to the coverpoint.  
+   The most common reason for doing so is to turn off coverage during reset so that stray triggers are ignored.   
+
+* Use the `start `and `stop `functions to control individual instances of cover groups
    
       
   
