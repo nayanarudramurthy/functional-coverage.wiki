@@ -29,7 +29,7 @@ Here variable abc is mentioned as coverpoint and c1 is the name given to coverpo
     Two ways to trigger coverage collection:-   
    1.  It can be done directly with the `sample `function.   
    2.  Mention the `event `at which the covergroup should be sampled.   
-Use sample if you want to explicitly trigger coverage from procedural code.    
+Use sample if you want to explicitly trigger coverage from procedural code. The coverage event can use a @ to block on signals or events.
    
       
   
