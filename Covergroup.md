@@ -1,3 +1,4 @@
+A cover group is similar to a class, define it once and then instantiate it one or more times. It contains cover points, options, formal arguments, and an optional trigger.   
 Covergroup is a user-defined type that encapsulates the specifications of coverage model. Coverage model is defined using covergroup construct.    
 A cover group can be defined in a program, module, or class. If the cover group is defined in a class, it is known as an _embedded covergroup_.    
 
