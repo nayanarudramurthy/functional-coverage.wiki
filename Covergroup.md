@@ -1,9 +1,15 @@
-A cover group is similar to a class, define it once and then instantiate it one or more times. It contains cover points, options, formal arguments, and an optional trigger.   
-Covergroup is a user-defined type that encapsulates the specifications of coverage model. Coverage model is defined using covergroup construct.    
-  
+In system verilog covergroup is a user-defined type that encapsulates the specifications of coverage model. It must be instantiated for it to collect data. This is similar to class, they can be defined once and instantiated multiple times at different places using `new` function.  
 
-Syntax:-  
-   `covergroup covergroup_name;`  
+Coverage model is defined using covergroup construct and it contains cover points, options, formal arguments, and an optional trigger.     
+  
+* **Syntax:-**  
+
+      covergroup covergroup_name;    
+           label 1: coverpoint var1;  
+            ....    
+           label n: coverpoint var n;  
+       endgroup      
+     
 
 Each covergroup specification can include,
 
@@ -20,7 +26,7 @@ A cover group can be defined in a program, module, or class. If the cover group 
    
     class pack;  
        rand bit [[2:0] abc;   
-       covergroup cg;   
+       covergroup CG;   
            c1: coverpoint abc; 
        endgroup  
     endclass    
