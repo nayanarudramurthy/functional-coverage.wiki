@@ -40,7 +40,7 @@ Covergroup outside class.
  
 2 major parts of the functional coverage are the sampled data values and the time when they are sampled. When new values are ready, your testbench triggers the covergroup.   
     Two ways to trigger coverage collection:-   
-   1.  It can be done directly with the `sample `function.   
+   1.  It can be done directly with the `sample` function.   
 
       covergroup cg @(posedge clk)
          coverpoint mode;  
