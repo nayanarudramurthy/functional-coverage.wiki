@@ -1,6 +1,9 @@
 A cover group is similar to a class, define it once and then instantiate it one or more times. It contains cover points, options, formal arguments, and an optional trigger.   
 Covergroup is a user-defined type that encapsulates the specifications of coverage model. Coverage model is defined using covergroup construct.    
-A cover group can be defined in a program, module, or class. If the cover group is defined in a class, it is known as an _embedded covergroup_.    
+  
+
+Syntax:-  
+   `covergroup covergroup_name;`  
 
 Each covergroup specification can include,
 
@@ -12,16 +15,25 @@ Each covergroup specification can include,
 
 Example-  
     
-    class pack;
-       rand bit [[2:0] abc;  
+Covergroup inside class.   
+A cover group can be defined in a program, module, or class. If the cover group is defined in a class, it is known as an _embedded covergroup_.
+   
+    class pack;  
+       rand bit [[2:0] abc;   
+       covergroup cg;   
+           c1: coverpoint abc; 
+       endgroup  
+    endclass    
 
-      covergroup cg;  
-          ....
-      endgroup  
-    endclass  
+Here variable abc is mentioned as coverpoint and c1 is the name given to coverpoint. Coverpoint must be declared inside the covergroup block.   
+
+Covergroup outside class. 
+ 
+    covergroup cov_grp;   
+        cov_p1: coverpoint a;   
+    endgroup    
 
 
-Here variable abc is mentioned as coverpoint and c1 is the name given to coverpoint. Coverpoint must be declared inside the covergroup block. 
 
 
 **Triggering a cover group**
@@ -31,7 +43,7 @@ Here variable abc is mentioned as coverpoint and c1 is the name given to coverpo
    1.  It can be done directly with the `sample `function.   
 
       covergroup cg @(posedge clk)
-         coverpoint mode {bins b1={3};}
+         coverpoint mode;  
       endgroup
 
    2.  Mention the `event `at which the covergroup should be sampled.   
@@ -46,13 +58,18 @@ Use sample if you want to explicitly trigger coverage from procedural code. The 
 * Use `iff` keyword to add condition to the coverpoint.  
    The most common reason for doing so is to turn off coverage during reset so that stray triggers are ignored.   
        
-      covergroup cvgp @ (posedge clk);
-         c1: coverpoint a iff(a==3){bins b1 = {[0:2]};
-                                    bins b2 = {7};}
+      covergroup c1;  
+          coverpoint mode iff (!_if.reset){ //bins for mode}  
       endgroup
 
 * Use the `start `and `stop `functions to control individual instances of cover groups
-   
-      
+ 
+      Covgrp cg = new;   
+      initial begin  
+          #1_if.reset = 0;    
+          cg.stop();   
+          #10_if.reset = 1;    
+          cg.start();  
+      end  
   
                           
