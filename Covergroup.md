@@ -65,50 +65,69 @@ Example :
     endclass    
 
 Here var refers to the name of the variable and it can be of any datatype. Inside a class we areCoverpoint must be always declared inside the covergroup block.   
-
-Covergroup outside class. 
  
-    covergroup cov_grp;   
-        cov_p1: coverpoint a;   
-    endgroup    
 --------------------------------------------------------------------------------------------------------------------------------------------------  
 **Covergroup defined outside class and module :-**   
 
-when we are defining covergroup outside module and class we need to instantiate cover group with a handle name. With the use of this handle an object can be craeted 
-**Triggering a cover group**
- 
-2 major parts of the functional coverage are the sampled data values and the time when they are sampled. When new values are ready, your testbench triggers the covergroup.   
-    Two ways to trigger coverage collection:-   
-   1.  It can be done directly with the `sample` function.   
+Cover group can be defined anywhere within the program, if we are defining covergroup outside module or class we need to instantiate it with a handle names and can be used anywhere inside program by creating an object to the specified handle using `new `function.   
+Example:    
 
-      covergroup cg @(posedge clk)
-         coverpoint mode;  
-      endgroup
+                              covergroup covergroup_name;
+                                   label l: coverpoint var 1;  
+                                      ...   
+                                   label N: coverpoint var N;   
+                               endgroup     
+                              covergroup_name cg_inst = new();  
+Here, var 1,....var N refers to the declared variables.  
+       label 1,.....,label N are the names given to the respective coverpoints.  
+       cg_inst is the name instantiated for the covergroup and `new` function is used for creating object to the handle cg_inst.   
+      
+
+**Triggering a cover group**  
+
+ Cover groups are generally triggered by the test bench. It is mandatory to trigger cover group for calculating the percentage of the functions covered. Incase if we don't trigger the cover group the measure of functionality covered will be not not calculated and hence by default it will display as (0.00%) zero percent covered.   
+General way to trigger the cover group explicitly inside the procedural code is by using `sample` function.      
+There are two ways to trigger coverage collection in a cover group:   
+   1. Triggering cover group at respective clock edge.    
+
+                    covergroup covergroup_name @(posedge clk) ; // samples coverpoint at posedge clk  
+                                 coverpoint var;  
+                      endgroup    
+When defining a covergroup, you need to give it a name and optionally provide a sampling event, which in this case is the positive edge of “clk” for var signal. In other words, when a valid instruction occurs,then sample the values on the var signals.
 
    2.  Mention the `event `at which the covergroup should be sampled.   
-Use sample if you want to explicitly trigger coverage from procedural code. The coverage event can use a @ to block on signals or events.  
+ The coverage event can use a @ to block on signals or events. coverage group can be triggered using "-> event_name" in the procedural code.     
 
-      covergroup cgrp @ e; // e is an event name
-        c1: coverpoint a;
-      endgroup    
+      covergroup covergroup_name @ e; // e is an event name and can be triggered using ->e
+        label: coverpoint var;
+      endgroup   
 
+The advantage of using an event over calling the sample method directly is that you may be able to use an existing event such as one triggered by an assertion.   
+----------------------------------------------------------------------------------------------------------------------------------------------------
 
-**Conditional Coverage**   
-* Use `iff` keyword to add condition to the coverpoint.  
-   The most common reason for doing so is to turn off coverage during reset so that stray triggers are ignored.   
-       
-      covergroup c1;  
-          coverpoint mode iff (!_if.reset){ //bins for mode}  
-      endgroup
-
-* Use the `start `and `stop `functions to control individual instances of cover groups
+**Conditional Coverage**    
  
-      Covgrp cg = new;   
-      initial begin  
-          #1_if.reset = 0;    
-          cg.stop();   
-          #10_if.reset = 1;    
-          cg.start();  
-      end  
+* Use `iff` keyword to add condition to the coverpoint.  
+   The most common reason for doing so is to turn off coverage till the specified condition is satisfied so that stray triggers are ignored.   
+ Example:  
+      
+                       covergroup covergroup_name;  
+                            coverpoint var iff (conditon) { //bins for var}  
+                        endgroup    
+
+`iff` is similar to if condition. Whenever the condition inside `iff` is true then only it enters into the bins and checks for the coverage. If the condition is not satisfied or false the bins are ignored and the entire cover point will have (0.00%)zero coverage.    
+
+ 
+* Use the `start `and `stop `functions to control individual instances of cover groups  
+ 
+                         Covergroup_name cg_inst = new;   
+                              initial begin     
+                                  if(condtion)    
+                                     cg_inst.stop();     
+                                  else   
+                                    cg_inst.start();   
+                               end 
+  
+ In the above example if and else statements are used to explain `start` and `stop` functions. This functions can be called anywhere within the procedural code. In general stop and start functions are defined in handle.start() or handle.stop() manner. 
   
                           
