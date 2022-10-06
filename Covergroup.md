@@ -26,7 +26,7 @@ Covergroup can be defined in either a package, module, program, interface, or cl
 
 **Covergroup defined inside a module:-**  
 
-When we define a cover group inside a module it is easy to access data values and the covergroup. To execute cover group we need to create an object using `new` function and has to trigger it using `sample` function.  
+When we define a cover group inside a module it is easy to access data values and we need to create an object using `new` function.
 
 Usual way for creating an object is instantiating cover group with instance_name generally called as handle. For a particular handle an object is created using new function and this cover group can be called as many times by using the handle.   
 
@@ -35,7 +35,7 @@ When we define the cover group inside module there is no need to instantiate, in
 **Example:**  
 
         module tb;  
-           type var;  
+           datatype var;  
    
            covergroup covergroup_name;  
                       label : coverpoint var;  
